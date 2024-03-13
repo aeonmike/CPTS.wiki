@@ -19,7 +19,7 @@ EOF
 dnf -y update 
 dnf -y install trivy
 }
-
+```
 # Usage
 
 ## Scan an Image
