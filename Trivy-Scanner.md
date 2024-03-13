@@ -53,6 +53,14 @@ trivy k8s --report summary cluster
 
 # Trivy HTML report plugin
 
+Installing the plugin requires a "git" package
+
+## Install git before plugin install
+
+```
+dnf -y install git
+```
+
 ```
 trivy plugin install github.com/fatihtokus/scan2html
 ```
