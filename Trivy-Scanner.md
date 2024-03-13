@@ -14,13 +14,13 @@ trivy k8s --report summary cluster
 
 ```
 
-h2. Trivy HTML report plugin
+# Trivy HTML report plugin
 
 ```
 trivy plugin install github.com/fatihtokus/scan2html
 ```
 
-h2. Example
+## Example
 
 
   # Scan  image
