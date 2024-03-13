@@ -13,3 +13,28 @@ trivy repo repo-url
 trivy k8s --report summary cluster
 
 ```
+
+h2. Trivy HTML report plugin
+
+```
+trivy plugin install github.com/fatihtokus/scan2html
+```
+
+h2. Example
+
+
+  # Scan  image
+```
+  trivy scan2html image alpine:latest interactive_result.html
+```
+
+  # Scan a local folder
+```
+  trivy scan2html config . interactive_result.html
+```
+
+# Scan github repo
+
+```
+  trivy scan2html repo URL interactive_result.html
+```
