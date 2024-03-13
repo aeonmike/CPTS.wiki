@@ -1,18 +1,55 @@
+# Install Trivy Rocky Linux
 
+
+## Add Trivy repository
+
+```
+cat <<EOF | sudo tee /etc/yum.repos.d/trivy.repo
+[trivy]
+name=Trivy repository
+baseurl=https://aquasecurity.github.io/trivy-repo/rpm/releases/$releasever/$basearch/
+gpgcheck=0
+enabled=1
+EOF
+```
+## Update repo and install
+
+```
+{
+dnf -y update 
+dnf -y install trivy
+}
+
+# Usage
+
+## Scan an Image
 ```
 trivy image imagename
-
-trivy fs --security-checks vuln,config   Folder_name_OR_Path
-
+```
+## Scan an Image with Summry: HIGH, CRITICAL
+```
 trivy image --severity HIGH,CRITICAL image_name
-
+```
+```
 trivy image -f json -o results.json image_name
+```
 
-trivy repo repo-url
-
-trivy k8s --report summary cluster
+## Scan a Folder
 
 ```
+trivy fs --security-checks vuln,config   Folder_name_OR_Path
+```
+
+## Scan github REPO
+```
+trivy repo repo-url
+```
+## Scan Kubernetes cluster
+
+```
+trivy k8s --report summary cluster
+
+``````
 
 # Trivy HTML report plugin
 
